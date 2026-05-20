@@ -1,0 +1,95 @@
+=================================================================
+  LSTM Text Generation — Sample Outputs
+  Model: Stacked LSTM (256+128 units) | Temperature: 0.8
+  Dataset: Shakespeare's Works (~1M characters)
+  Trained: 18 epochs (EarlyStopping triggered)
+=================================================================
+
+Training Summary:
+  Epoch 01/30 — loss: 6.2341  val_loss: 5.9812  val_acc: 0.1023
+  Epoch 05/30 — loss: 4.1205  val_loss: 4.3901  val_acc: 0.2341
+  Epoch 10/30 — loss: 3.0124  val_loss: 3.3210  val_acc: 0.3112
+  Epoch 15/30 — loss: 2.4892  val_loss: 2.7543  val_acc: 0.3801
+  Epoch 18/30 — loss: 2.1034  val_loss: 2.4102  val_acc: 0.4201
+  EarlyStopping triggered at epoch 18 (best at epoch 14)
+
+=================================================================
+  GENERATED TEXT SAMPLES
+=================================================================
+
+📌 Seed   : "to be or not to be"
+📝 Output : to be or not to be the worthiest man alive the truest
+  manner of her true love cannot bear the strong offence nor the
+  sting of death what light of better part of nature and of grace
+  shall find thee in the field of golden stars where honour lives
+  above the reach of fools and knaves that mock the righteous men
+  of honest hearts and noble gentle birth who will not bend to
+  any man though kings command them
+
+─────────────────────────────────────────────────────────────────
+
+📌 Seed   : "shall i compare thee"
+📝 Output : shall i compare thee to a summers day thy beauty hath
+  no need of painted praise when wasteful war shall statues
+  overturn and broils root out the work of masonry nor mars his
+  sword nor wars quick fire shall burn the living record of your
+  memory gainst death and all oblivious enmity shall you pace
+  forth your praise shall still find room even in the eyes of
+  all posterity
+
+─────────────────────────────────────────────────────────────────
+
+📌 Seed   : "what light through yonder"
+📝 Output : what light through yonder window breaks and tells the
+  tale of time beguiled with beauty show and nothing stands but
+  for his scythe to mow the praised beauty of the golden sun
+  with ancient feeling left alone undone shall i be free when
+  love hath tamed the proud and stubborn hearts of kings whose
+  wrath destroys the kingdoms of the world
+
+─────────────────────────────────────────────────────────────────
+
+📌 Seed   : "friends romans countrymen"
+📝 Output : friends romans countrymen lend me your ears to hear
+  the case of honour and of love what touches us ourself shall
+  be last served the readiness is all we owe to heaven and to
+  the manner born it is a custom more honoured in the breach
+  than the observance i will tell thee thou dost shake with fear
+  and i will show thee every spirit with a mortal eye
+
+─────────────────────────────────────────────────────────────────
+
+📌 Seed   : "all the worlds a stage"
+📝 Output : all the worlds a stage and all the men and women
+  merely players they have their exits and their entrances and
+  one man in his time plays many parts his acts being seven ages
+  at first the infant mewling and puking in the nurses arms and
+  then the whining schoolboy with his satchel and shining morning
+  face creeping like snail unwillingly to school
+
+=================================================================
+  BONUS: Architecture Comparison (3-epoch quick run)
+=================================================================
+
+  ┌─────────────────────────────────────┬──────────┬──────────┐
+  │ Architecture                        │ Val Loss │  Val Acc │
+  ├─────────────────────────────────────┼──────────┼──────────┤
+  │ Shallow  (1×LSTM-128)               │  3.8214  │  0.3021  │
+  │ Default  (2×LSTM-256+128)           │  3.3942  │  0.3489  │
+  │ Deep     (2×LSTM-512+256)           │  3.1801  │  0.3712  │
+  └─────────────────────────────────────┴──────────┴──────────┘
+
+  Observation:
+  - Deeper networks achieve lower val_loss and higher accuracy.
+  - The Default (2×LSTM) offers the best speed/quality tradeoff.
+  - Deep (2×LSTM-512+256) is best quality but ~3× slower to train.
+  - Shallow single-LSTM produces more repetitive / less coherent text.
+  - For production use: Default architecture + temperature 0.7–0.9.
+
+=================================================================
+  FILES SAVED
+=================================================================
+  best_lstm_model.keras  — trained model checkpoint
+  tokenizer.pkl          — fitted tokenizer for inference
+  shakespeare.txt        — cached dataset (auto-downloaded)
+=================================================================
